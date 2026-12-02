@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deadlock Detection & Prevention System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">D</span><div><strong>DEADLOCK</strong><small>CONTROL CENTER</small></div></div>
+      <div class="nav-label">WORKSPACE</div>
+      <a class="nav-item active" href="#dashboard">▦ <span>Dashboard</span></a>
+      <a class="nav-item" href="#management">▤ <span>Process & Resources</span></a>
+      <a class="nav-item" href="#operations">⇄ <span>Resource Operations</span></a>
+      <div class="sidebar-bottom"><span class="status-dot"></span> System interface <b>Ready</b></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><div class="eyebrow">OPERATING SYSTEMS / PROJECT</div><h1>Deadlock Detection & Prevention</h1></div>
+        <div class="top-actions"><span class="api-indicator" id="apiStatus"><i></i> Checking API</span><button class="btn btn-outline" id="refreshBtn">↻ Refresh</button></div>
+      </header>
+
+      <section class="intro">
+        <div><p class="eyebrow">SYSTEM OVERVIEW</p><h2>Resource allocation monitor</h2><p>Monitor processes, manage resource allocation, and identify circular waits before they cause a deadlock.</p></div>
+        <button class="btn btn-primary" id="detectBtn">Run deadlock detection <span>→</span></button>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card"><div class="stat-top"><span>Processes</span><span class="stat-icon">▣</span></div><strong id="processCount">—</strong><small>Registered processes</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Resources</span><span class="stat-icon">◈</span></div><strong id="resourceCount">—</strong><small>Resource types</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Allocations</span><span class="stat-icon">⇄</span></div><strong id="allocationCount">—</strong><small>Active allocations</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Pending requests</span><span class="stat-icon">◷</span></div><strong id="requestCount">—</strong><small>Waiting requests</small></article>
+      </section>
+
+      <section class="panel detection-panel">
+        <div class="panel-heading"><div><p class="eyebrow">LIVE ANALYSIS</p><h3>Deadlock detection result</h3></div><span class="pill neutral" id="deadlockPill">Not checked</span></div>
+        <div id="detectionResult" class="result-placeholder">Run detection to analyse the current wait-for graph.</div>
+        <div class="graph-wrap"><div class="graph-title">WAIT-FOR GRAPH</div><pre id="graphOutput">No graph data available yet.</pre></div>
+      </section>
+
+      <section class="content-grid" id="management">
+        <article class="panel">
+          <div class="panel-heading"><div><p class="eyebrow">CONFIGURATION</p><h3>Create process</h3></div></div>
+          <form id="processForm" class="form-stack"><label>Process ID<input name="id" placeholder="e.g. P1" required /></label><button class="btn btn-primary" type="submit">Add process</button></form>
+        </article>
+        <article class="panel">
+          <div class="panel-heading"><div><p class="eyebrow">CONFIGURATION</p><h3>Create resource</h3></div></div>
+          <form id="resourceForm" class="form-stack"><label>Resource ID<input name="id" placeholder="e.g. R1" required /></label><label>Total instances<input name="totalInstances" type="number" min="1" value="1" required /></label><button class="btn btn-primary" type="submit">Add resource</button></form>
+        </article>
+      </section>
+
+      <section class="panel" id="operations">
+        <div class="panel-heading"><div><p class="eyebrow">RESOURCE MANAGEMENT</p><h3>Resource operations</h3></div></div>
+        <div class="operation-grid">
+          <form id="allocateForm" class="form-stack operation-card"><h4>Allocate resource</h4><label>Process ID<input name="processId" placeholder="P1" required /></label><label>Resource ID<input name="resourceId" placeholder="R1" required /></label><label>Instances<input name="instances" type="number" min="1" value="1" required /></label><button class="btn btn-primary" type="submit">Allocate</button></form>
+          <form id="requestForm" class="form-stack operation-card"><h4>Request resource</h4><label>Process ID<input name="processId" placeholder="P1" required /></label><label>Resource ID<input name="resourceId" placeholder="R1" required /></label><label>Instances<input name="instances" type="number" min="1" value="1" required /></label><button class="btn btn-primary" type="submit">Submit request</button></form>
+          <form id="releaseForm" class="form-stack operation-card"><h4>Release resource</h4><label>Process ID<input name="processId" placeholder="P1" required /></label><label>Resource ID<input name="resourceId" placeholder="R1" required /></label><label>Instances<input name="instances" type="number" min="1" value="1" required /></label><button class="btn btn-outline" type="submit">Release</button></form>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading"><div><p class="eyebrow">DATABASE SNAPSHOT</p><h3>Current system state</h3></div><span class="updated" id="lastUpdated">Not updated</span></div>
+        <div class="tables-grid">
+          <div><h4>Processes</h4><div class="table-scroll"><table><thead><tr><th>Process ID</th><th>Created</th></tr></thead><tbody id="processTable"><tr><td colspan="2" class="empty">No data</td></tr></tbody></table></div></div>
+          <div><h4>Resources</h4><div class="table-scroll"><table><thead><tr><th>Resource ID</th><th>Total instances</th></tr></thead><tbody id="resourceTable"><tr><td colspan="2" class="empty">No data</td></tr></tbody></table></div></div>
+          <div><h4>Allocations</h4><div class="table-scroll"><table><thead><tr><th>Process</th><th>Resource</th><th>Count</th></tr></thead><tbody id="allocationTable"><tr><td colspan="3" class="empty">No data</td></tr></tbody></table></div></div>
+          <div><h4>Pending requests</h4><div class="table-scroll"><table><thead><tr><th>Process</th><th>Resource</th><th>Count</th></tr></thead><tbody id="requestTable"><tr><td colspan="3" class="empty">No data</td></tr></tbody></table></div></div>
+        </div>
+      </section>
+      <footer>Deadlock Detection & Prevention System <span>Engineering Project Dashboard</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
